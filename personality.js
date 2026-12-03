@@ -1,6 +1,7 @@
 
 
 
+
 const questions = [
     {
         question: "How important are complex or morally grey characters to you?",
@@ -76,6 +77,9 @@ const questions = [
     }
 ];
 
+
+// PERSONALITY RESULTS AND BOOK RECOMMENDATIONS
+
 const personalities = {
     world: {
         title: "THE WORLD BUILDER",
@@ -118,13 +122,22 @@ const personalities = {
     }
 };
 
+
+// QUIZ PROGRESS
+
 let currentQuestion = 0;
 let userAnswers = [];
+
+
+// HTML ELEMENTS
 
 const questionElement = document.getElementById("question");
 const answersElement = document.getElementById("answers");
 const progressElement = document.getElementById("progress");
 const nextButton = document.getElementById("next-btn");
+
+
+// DISPLAY A QUESTION
 
 function showQuestion() {
     const current = questions[currentQuestion];
@@ -133,15 +146,18 @@ function showQuestion() {
         "QUESTION " + (currentQuestion + 1) + " OF " + questions.length;
 
     questionElement.textContent = current.question;
+
     answersElement.innerHTML = "";
 
     current.options.forEach(function(option, optionIndex) {
+
         const answerButton = document.createElement("button");
 
         answerButton.textContent = option.text;
         answerButton.classList.add("answer-option");
 
         answerButton.addEventListener("click", function() {
+
             const allAnswers = document.querySelectorAll(".answer-option");
 
             allAnswers.forEach(function(button) {
@@ -149,6 +165,7 @@ function showQuestion() {
             });
 
             answerButton.classList.add("selected");
+
             userAnswers[currentQuestion] = optionIndex;
         });
 
@@ -156,7 +173,11 @@ function showQuestion() {
     });
 }
 
+
+// CALCULATE THE FINAL PERSONALITY
+
 function calculateResults() {
+
     const scores = {
         character: 0,
         plot: 0,
@@ -165,89 +186,100 @@ function calculateResults() {
         pace: 0
     };
 
+
+    // ADD UP THE SCORES FROM ALL ANSWERS
+
     questions.forEach(function(question, index) {
+
         const selectedOption = question.options[userAnswers[index]];
 
         for (let category in scores) {
             scores[category] += selectedOption.scores[category];
         }
+
     });
+
+
+    // RANK PERSONALITIES FROM HIGHEST TO LOWEST SCORE
 
     const rankedCategories = Object.keys(scores).sort(function(a, b) {
         return scores[b] - scores[a];
     });
+
 
     const primary = personalities[rankedCategories[0]];
     const secondary = personalities[rankedCategories[1]];
 
+
+    // DISPLAY THE RESULT
+
     progressElement.textContent = "QUIZ COMPLETED";
+
     questionElement.textContent = "";
 
     answersElement.innerHTML = `
-        <h2>${primary.title}</h2>
+        <h2 class="result-title">${primary.title}</h2>
 
-        <p>${primary.description}</p>
+        <p class="result-description">${primary.description}</p>
 
         <hr class="divider">
 
-        <p>Your secondary personality: ${secondary.title}</p>
+        <h3>YOUR SECONDARY PERSONALITY</h3>
+
+        <p>${secondary.title}</p>
+
+        <p>${secondary.description}</p>
+
+        <hr class="divider">
 
         <h3>YOUR NEXT READ</h3>
 
-        <p>${primary.book} by ${primary.author}</p>
+        <p><em>${primary.book}</em> by ${primary.author}</p>
 
-        <a href="${primary.link}">DISCOVER THIS BOOK →</a>
+        <a class="result-link" href="${primary.link}">
+            DISCOVER THIS BOOK →
+        </a>
     `;
 
-    nextButton.style.display = "none";
 
-    console.log("Final scores:", scores);
-}
-
-    questions.forEach(function(question, index) {
-        const selectedIndex = userAnswers[index];
-        const selectedOption = question.options[selectedIndex];
-
-        for (let category in scores) {
-            scores[category] += selectedOption.scores[category];
-        }
-    });
-
-    const rankedCategories = Object.keys(scores).sort(function(a, b) {
-        return scores[b] - scores[a];
-    });
-
-    const primary = rankedCategories[0];
-    const secondary = rankedCategories[1];
-
-    progressElement.textContent = "QUIZ COMPLETED";
-    questionElement.textContent = "";
-
-    answersElement.innerHTML =
-        "<h2>" + personalities[primary] + "</h2>" +
-        "<p>Your secondary personality: " +
-        personalities[secondary] + "</p>";
+    // HIDE THE NEXT BUTTON AFTER COMPLETION
 
     nextButton.style.display = "none";
 
+
     console.log("Final scores:", scores);
-    console.log("Primary personality:", primary);
-    console.log("Secondary personality:", secondary);
+    console.log("Primary personality:", rankedCategories[0]);
+    console.log("Secondary personality:", rankedCategories[1]);
 }
+
+
+// NEXT BUTTON FUNCTIONALITY
 
 nextButton.addEventListener("click", function() {
+
+    // MAKE SURE AN ANSWER HAS BEEN SELECTED
+
     if (userAnswers[currentQuestion] === undefined) {
         alert("Please select an answer first!");
         return;
     }
 
+
     currentQuestion++;
+
+
+    // DISPLAY THE NEXT QUESTION OR CALCULATE RESULTS
 
     if (currentQuestion < questions.length) {
         showQuestion();
     } else {
         calculateResults();
     }
+
 });
 
+
+// DISPLAY THE FIRST QUESTION WHEN THE PAGE LOADS
+
 showQuestion();
+
