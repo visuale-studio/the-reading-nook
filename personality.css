@@ -1,0 +1,55 @@
+body {
+background-color: #f7dde3;
+font-family : 'Cormorant Garamond', serif;
+text-align: center;
+margin : 0;
+padding : 70px;
+}
+h1 {
+color : #8a7373;
+font-family: 'Cormorant Garmond', serif;
+font-size: 30px;
+font-weight:300;
+letter-spacing: 6px;	
+}
+h2 {
+color : #8a7373;
+font-size: 20px;
+letter-spacing: 3px;
+}
+p {
+color : #5c4a4a;
+font-size: 17px;
+line-height: 1.8;
+max-width : 650px;
+margin : 25px auto;
+line-height: 1.9;
+}
+.intro {
+max-width : 750px;
+margin : 45px auto;
+padding : 0 20px;
+background: none;
+border: none;
+}
+button {
+background-color: #f7dde3;
+border : 1px solid #8a7373;
+padding : 14px 35px;
+font-family: 'Cormorant Garmond', serif;
+font-size: 14px;
+letter-spacing: 2px;
+cursor : pointer
+transition: 0.3s;
+}
+
+button:hover {
+background-color: transparent;
+color: #5c4a4a;
+}
+.divider {
+width: 200px;
+border: none;
+border-top: 1px solid #5c4a4a;
+margin: 30px auto;
+}
