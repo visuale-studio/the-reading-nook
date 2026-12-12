@@ -164,3 +164,46 @@ letter-spacing: 3px;
     margin-top: 30px;
 }
 
+/* MOBILE RESPONSIVENESS */
+
+* {
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 25px 16px;
+    }
+
+    h1 {
+        font-size: 28px;
+        letter-spacing: 3px;
+    }
+
+    h2 {
+        font-size: 17px;
+        letter-spacing: 2px;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .intro {
+        width: 100%;
+        max-width: 100%;
+        padding: 15px 5px;
+    }
+
+    button {
+        font-size: 15px;
+        padding: 12px 20px;
+    }
+
+    input {
+        max-width: 100%;
+    }
+}
+
