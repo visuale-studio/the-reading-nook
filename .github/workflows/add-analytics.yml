@@ -1,0 +1,71 @@
+
+name: Add Cloudflare Analytics to all pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add-analytics:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Add analytics to HTML pages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          homepage = Path("index.html")
+          content = homepage.read_text(encoding="utf-8")
+
+          match = re.search(
+              r'<script\b(?=[^>]*static\.cloudflareinsights\.com)[^>]*>\s*</script>',
+              content,
+              re.IGNORECASE | re.DOTALL
+          )
+
+          if not match:
+              raise SystemExit("Cloudflare snippet not found in index.html")
+
+          snippet = match.group(0)
+          updated = 0
+
+          for page in Path(".").rglob("*.html"):
+              if ".git" in page.parts:
+                  continue
+
+              html = page.read_text(encoding="utf-8")
+
+              if "static.cloudflareinsights.com" in html:
+                  continue
+
+              if not re.search(r"</body>", html, re.IGNORECASE):
+                  continue
+
+              html = re.sub(
+                  r"</body>",
+                  lambda m: snippet + "\n" + m.group(0),
+                  html,
+                  count=1,
+                  flags=re.IGNORECASE
+              )
+
+              page.write_text(html, encoding="utf-8")
+              updated += 1
+
+          print(f"Updated {updated} HTML pages.")
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add '*.html'
+          git commit -m "Add Cloudflare analytics to HTML pages" || exit 0
+          git push
