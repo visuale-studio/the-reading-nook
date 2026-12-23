@@ -1,0 +1,541 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>student reading lab | the reading nook</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f8f5f0;
+      color: #443b38;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    header {
+      padding: 65px 8% 35px;
+      text-align: center;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      letter-spacing: 4px;
+      color: #8b7770;
+      margin-bottom: 65px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 6.5vw, 68px);
+      font-weight: 300;
+      letter-spacing: 3px;
+      line-height: 1;
+      margin: 0;
+      color: #493b37;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: #9b817b;
+      margin-top: 22px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 35px;
+      padding: 20px;
+      margin: 0 8%;
+      border-top: 1px solid #ded5cc;
+      border-bottom: 1px solid #ded5cc;
+    }
+
+    nav a {
+      color: #625650;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    nav a:hover {
+      color: #b28a85;
+    }
+
+    .intro {
+      max-width: 720px;
+      margin: 90px auto;
+      padding: 0 25px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #aa8881;
+      margin-bottom: 25px;
+    }
+
+    .intro p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      line-height: 1.7;
+    }
+
+    .section {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 55px 35px;
+      border-top: 1px solid #ded5cc;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      color: #ae8d85;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 38px;
+      margin: 12px 0;
+      color: #493b37;
+    }
+
+    .section-content p {
+      font-size: 13px;
+      line-height: 2;
+      color: #796d67;
+      max-width: 480px;
+    }
+
+    .section-content .small {
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ad8b83;
+      margin-top: 20px;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 13px 22px;
+      border: 1px solid #b99b91;
+      color: #66534c;
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: 0.3s;
+      background: transparent;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .button:hover {
+      background: #eae2d9;
+    }
+
+    .survey {
+      max-width: 760px;
+      margin: 20px auto 80px;
+      padding: 45px;
+      border: 1px solid #ded5cc;
+      background: #fbf9f6;
+    }
+
+    .survey-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      line-height: 1.6;
+      color: #796d67;
+      margin-bottom: 35px;
+    }
+
+    .question {
+      margin-bottom: 28px;
+      text-align: left;
+    }
+
+    .question label {
+      display: block;
+      color: #625650;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .question input,
+    .question textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ded5cc;
+      background: #f8f5f0;
+      color: #493b37;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .question input:focus,
+    .question textarea:focus {
+      border-color: #aa8881;
+    }
+
+    .question textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .survey-note {
+      color: #9b817b;
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 20px;
+    }
+
+    #survey-message {
+      margin-top: 20px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #796d67;
+      text-align: center;
+    }
+
+    .closing {
+      text-align: center;
+      padding: 100px 20px;
+      border-top: 1px solid #ded5cc;
+      margin-top: 40px;
+    }
+
+    .closing p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-style: italic;
+      color: #987b73;
+    }
+
+    footer {
+      border-top: 1px solid #ded5cc;
+      text-align: center;
+      padding: 30px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #9b8980;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding-top: 40px;
+      }
+
+      .brand {
+        margin-bottom: 45px;
+      }
+
+      nav {
+        gap: 17px;
+        margin: 0 5%;
+      }
+
+      nav a {
+        font-size: 9px;
+      }
+
+      .intro {
+        margin: 65px auto;
+      }
+
+      .intro p {
+        font-size: 21px;
+      }
+
+      .section {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 38px 25px;
+      }
+
+      h2 {
+        font-size: 34px;
+      }
+
+      .survey {
+        margin: 20px 18px 60px;
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">the reading nook</div>
+    <h1>student reading lab</h1>
+    <p class="subtitle">where readers become researchers.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">home</a>
+    <a href="page%202%20for%20reading%20nook.html">discover</a>
+    <a href="community-reviews.html">community reviews</a>
+  </nav>
+
+  <div class="intro">
+    <div class="eyebrow">a reading nook initiative</div>
+    <p>
+      What we read, why we read, and the stories
+      that stay with us. An exploration of student
+      reading culture, told through the perspectives
+      of the readers themselves.
+    </p>
+  </div>
+
+  <div class="section">
+    <div>
+      <div class="number">01 / participate</div>
+      <h2>the reader survey</h2>
+    </div>
+
+    <div class="section-content">
+      <p>
+        Every reader has a story. Share your reading
+        habits, literary preferences and favourite
+        books to contribute to a growing picture
+        of student reading culture.
+      </p>
+      <div class="small">your perspective matters.</div>
+    </div>
+  </div>
+
+  <form id="reading-lab-form" class="survey">
+
+    <p class="survey-intro">
+      A few questions about your reading life.
+      There are no right or wrong answers — we're
+      interested in your perspective.
+    </p>
+
+    <div class="question">
+      <label for="reading_frequency">1. How often do you read books?</label>
+      <input id="reading_frequency" type="text" required maxlength="200"
+        placeholder="e.g. every day, once a week...">
+    </div>
+
+    <div class="question">
+      <label for="favourite_genres">2. What's your favourite genre to read?</label>
+      <input id="favourite_genres" type="text" required maxlength="300"
+        placeholder="e.g. fantasy, mystery, romance...">
+    </div>
+
+    <div class="question">
+      <label for="favourite_book">3. What's your favourite book?</label>
+      <input id="favourite_book" type="text" required maxlength="300"
+        placeholder="enter a book title">
+    </div>
+
+    <div class="question">
+      <label for="discovery_source">4. How do you discover new books?</label>
+      <textarea id="discovery_source" required maxlength="2000"
+        placeholder="e.g. friends, social media, bookstores..."></textarea>
+    </div>
+
+    <div class="question">
+      <label for="reading_pet_peeve">5. What's your biggest reading pet peeve?</label>
+      <textarea id="reading_pet_peeve" required maxlength="2000"
+        placeholder="tell us what bothers you as a reader..."></textarea>
+    </div>
+
+    <div class="question">
+      <label for="books_per_month">6. How many books do you read in a month?</label>
+      <input id="books_per_month" type="text" required maxlength="100"
+        placeholder="e.g. 1–2, 3–5, it varies...">
+    </div>
+
+    <div class="question">
+      <label for="recommended_book">7. What's one book you will always recommend to a friend?</label>
+      <input id="recommended_book" type="text" required maxlength="300"
+        placeholder="enter a book title">
+    </div>
+
+    <div class="question">
+      <label for="memorable_book">8. What makes a book memorable?</label>
+      <textarea id="memorable_book" required maxlength="2000"
+        placeholder="what makes a story stay with you?"></textarea>
+    </div>
+
+    <div class="question">
+      <label for="book_selection">9. What matters most when choosing a book?</label>
+      <textarea id="book_selection" required maxlength="2000"
+        placeholder="e.g. the plot, cover, reviews, author..."></textarea>
+    </div>
+
+    <div style="text-align:center;">
+      <button class="button" id="submit-survey" type="submit">
+        submit responses
+      </button>
+    </div>
+
+    <p class="survey-note">
+      Your responses will be used for the Student Reading Lab.
+      Please don't include private or identifying information.
+    </p>
+
+    <p id="survey-message" role="status"></p>
+
+  </form>
+
+  <div class="section">
+    <div>
+      <div class="number">02 / explore</div>
+      <h2>the reading report</h2>
+    </div>
+
+    <div class="section-content">
+      <p>
+        A closer look at the books, genres and
+        reading habits shaping our community.
+        Explore the patterns emerging from
+        student responses.
+      </p>
+      <div class="small">data meets literature.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div>
+      <div class="number">03 / discover</div>
+      <h2>student picks</h2>
+    </div>
+
+    <div class="section-content">
+      <p>
+        Recommendations from readers, for readers.
+        Discover unexpected favourites, overlooked
+        titles and books worth passing along.
+      </p>
+      <div class="small">curated by the community.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div>
+      <div class="number">04 / reflect</div>
+      <h2>reader insights</h2>
+    </div>
+
+    <div class="section-content">
+      <p>
+        Beyond the numbers, an exploration of
+        how students experience literature,
+        interpret stories and connect with
+        the written word.
+      </p>
+      <div class="small">perspectives worth sharing.</div>
+    </div>
+  </div>
+
+  <div class="closing">
+    <div class="eyebrow">the reading nook</div>
+    <p>Every reader brings a different story.</p>
+  </div>
+
+  <footer>
+    the reading nook · a little corner for readers
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = 'https://lbhtbaoymzlkdmgswakp.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_a9PLtkpvTf1cSX1X68BLQQ_LGMByTvn';
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const form = document.getElementById('reading-lab-form');
+    const button = document.getElementById('submit-survey');
+    const message = document.getElementById('survey-message');
+
+    form.addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      const fieldIds = [
+        'reading_frequency',
+        'favourite_genres',
+        'favourite_book',
+        'discovery_source',
+        'reading_pet_peeve',
+        'books_per_month',
+        'recommended_book',
+        'memorable_book',
+        'book_selection'
+      ];
+
+      const values = {};
+
+      fieldIds.forEach(id => {
+        values[id] = document.getElementById(id).value.trim();
+      });
+
+      if (fieldIds.some(id => !values[id])) {
+        message.textContent = 'please answer every question before submitting.';
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'SUBMITTING...';
+      message.textContent = '';
+
+      try {
+        const { error } = await db
+          .from('reading_lab_responses')
+          .insert([values]);
+
+        if (error) {
+          throw error;
+        }
+
+        form.reset();
+        message.textContent = 'thank you for participating! your responses have been submitted. ♡';
+
+      } catch (error) {
+        console.error('Survey submission error:', error);
+        message.textContent = 'something went wrong. please try again later.';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'submit responses';
+      }
+    });
+  </script>
+
+</body>
+</html>
