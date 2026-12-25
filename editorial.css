@@ -1,0 +1,109 @@
+/* THE READING NOOK — SHARED EDITORIAL DESIGN SYSTEM
+   One stylesheet controls the visual language across the site.
+   Page-specific structure and functionality remain in each HTML file. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+:root {
+  --paper: #fbf8f3;
+  --paper-deep: #f2ece3;
+  --ink: #292824;
+  --muted: #777067;
+  --accent: #9a655d;
+  --accent-dark: #754a45;
+  --line: #ded5ca;
+  --white: #fffdfa;
+  --soft: #eee5dc;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); scroll-behavior: smooth; }
+body {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--ink) !important;
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: .015em !important;
+  line-height: 1.2;
+}
+p, li, label, small, figcaption, blockquote {
+  font-family: 'DM Sans', sans-serif !important;
+  line-height: 1.8;
+}
+
+/* Links and navigation */
+a { color: var(--accent) !important; text-underline-offset: 4px; }
+a:hover { color: var(--accent-dark) !important; }
+nav a, .nav a {
+  color: var(--muted) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-decoration: none !important;
+  text-transform: uppercase;
+  transition: color .2s ease;
+}
+nav a:hover, .nav a:hover { color: var(--accent) !important; }
+.nav { flex-wrap: wrap; row-gap: 14px; }
+
+hr {
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  max-width: 100%;
+}
+
+/* Form controls — preserve IDs, validation, and submit handlers */
+input, textarea, select {
+  background: var(--white) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--ink) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 100%;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent) !important;
+  outline: 2px solid rgba(154,101,93,.13);
+  outline-offset: 1px;
+}
+input::placeholder, textarea::placeholder { color: #a49a8e; }
+button:not(.answer-option), .main-button, #submit-review, #next-btn {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+button:not(.answer-option):not(.selected):hover,
+.main-button:hover, #submit-review:hover, #next-btn:hover {
+  border-color: var(--accent) !important;
+}
+
+/* Images and media */
+img, video { max-width: 100%; height: auto; }
+
+/* Tables and structured content */
+table { border-collapse: collapse; max-width: 100%; }
+th, td { border-color: var(--line) !important; }
+
+/* Existing dashboard and quiz layouts retain their own geometry. */
+#answers, #question, #progress, .survey, .dashboard, .dashboard-grid,
+.dash-column, .dash-row, .answer-option, .answer-option.selected {
+  /* Deliberately no layout overrides here. */
+}
+
+@media (max-width: 700px) {
+  body { padding-left: 18px !important; padding-right: 18px !important; }
+  .nav { gap: 18px !important; }
+  img { max-width: 100%; }
+}
